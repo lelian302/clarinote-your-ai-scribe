@@ -9,19 +9,55 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SignaturesRouteImport } from './routes/signatures'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SessionsRouteImport } from './routes/sessions'
+import { Route as SessionRouteImport } from './routes/session'
 import { Route as RecordRouteImport } from './routes/record'
+import { Route as NotesRouteImport } from './routes/notes'
 import { Route as NoteRouteImport } from './routes/note'
+import { Route as FormsRouteImport } from './routes/forms'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as IndexRouteImport } from './routes/index'
 
+const SignaturesRoute = SignaturesRouteImport.update({
+  id: '/signatures',
+  path: '/signatures',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SessionsRoute = SessionsRouteImport.update({
+  id: '/sessions',
+  path: '/sessions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SessionRoute = SessionRouteImport.update({
+  id: '/session',
+  path: '/session',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RecordRoute = RecordRouteImport.update({
   id: '/record',
   path: '/record',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NotesRoute = NotesRouteImport.update({
+  id: '/notes',
+  path: '/notes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NoteRoute = NoteRouteImport.update({
   id: '/note',
   path: '/note',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FormsRoute = FormsRouteImport.update({
+  id: '/forms',
+  path: '/forms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -38,39 +74,122 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
+  '/forms': typeof FormsRoute
   '/note': typeof NoteRoute
+  '/notes': typeof NotesRoute
   '/record': typeof RecordRoute
+  '/session': typeof SessionRoute
+  '/sessions': typeof SessionsRoute
+  '/settings': typeof SettingsRoute
+  '/signatures': typeof SignaturesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
+  '/forms': typeof FormsRoute
   '/note': typeof NoteRoute
+  '/notes': typeof NotesRoute
   '/record': typeof RecordRoute
+  '/session': typeof SessionRoute
+  '/sessions': typeof SessionsRoute
+  '/settings': typeof SettingsRoute
+  '/signatures': typeof SignaturesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
+  '/forms': typeof FormsRoute
   '/note': typeof NoteRoute
+  '/notes': typeof NotesRoute
   '/record': typeof RecordRoute
+  '/session': typeof SessionRoute
+  '/sessions': typeof SessionsRoute
+  '/settings': typeof SettingsRoute
+  '/signatures': typeof SignaturesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard' | '/note' | '/record'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/forms'
+    | '/note'
+    | '/notes'
+    | '/record'
+    | '/session'
+    | '/sessions'
+    | '/settings'
+    | '/signatures'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard' | '/note' | '/record'
-  id: '__root__' | '/' | '/dashboard' | '/note' | '/record'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/forms'
+    | '/note'
+    | '/notes'
+    | '/record'
+    | '/session'
+    | '/sessions'
+    | '/settings'
+    | '/signatures'
+  id:
+    | '__root__'
+    | '/'
+    | '/dashboard'
+    | '/forms'
+    | '/note'
+    | '/notes'
+    | '/record'
+    | '/session'
+    | '/sessions'
+    | '/settings'
+    | '/signatures'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DashboardRoute: typeof DashboardRoute
+  FormsRoute: typeof FormsRoute
   NoteRoute: typeof NoteRoute
+  NotesRoute: typeof NotesRoute
   RecordRoute: typeof RecordRoute
+  SessionRoute: typeof SessionRoute
+  SessionsRoute: typeof SessionsRoute
+  SettingsRoute: typeof SettingsRoute
+  SignaturesRoute: typeof SignaturesRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/signatures': {
+      id: '/signatures'
+      path: '/signatures'
+      fullPath: '/signatures'
+      preLoaderRoute: typeof SignaturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sessions': {
+      id: '/sessions'
+      path: '/sessions'
+      fullPath: '/sessions'
+      preLoaderRoute: typeof SessionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/session': {
+      id: '/session'
+      path: '/session'
+      fullPath: '/session'
+      preLoaderRoute: typeof SessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/record': {
       id: '/record'
       path: '/record'
@@ -78,11 +197,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RecordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/notes': {
+      id: '/notes'
+      path: '/notes'
+      fullPath: '/notes'
+      preLoaderRoute: typeof NotesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/note': {
       id: '/note'
       path: '/note'
       fullPath: '/note'
       preLoaderRoute: typeof NoteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forms': {
+      id: '/forms'
+      path: '/forms'
+      fullPath: '/forms'
+      preLoaderRoute: typeof FormsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -105,8 +238,14 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DashboardRoute: DashboardRoute,
+  FormsRoute: FormsRoute,
   NoteRoute: NoteRoute,
+  NotesRoute: NotesRoute,
   RecordRoute: RecordRoute,
+  SessionRoute: SessionRoute,
+  SessionsRoute: SessionsRoute,
+  SettingsRoute: SettingsRoute,
+  SignaturesRoute: SignaturesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

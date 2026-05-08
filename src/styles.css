@@ -76,6 +76,18 @@
 }
 .animate-pulse-ring { animation: pulse-ring 1.6s infinite; }
 
+@keyframes soft-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(1.25); }
+}
+.animate-soft-pulse { animation: soft-pulse 1.8s ease-in-out infinite; }
+
+.bg-grid-soft {
+  background-image:
+    radial-gradient(oklch(0.92 0.01 255) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
 :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);
