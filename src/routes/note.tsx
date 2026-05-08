@@ -1,12 +1,14 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Check, Copy, Save } from "lucide-react";
+import { AppSidebar } from "@/components/AppSidebar";
+import { FormPreview } from "@/components/FormPreview";
 
 export const Route = createFileRoute("/note")({
   head: () => ({
     meta: [
-      { title: "Generated Clinical Note — Clarinote" },
-      { name: "description", content: "Review, edit, and approve the AI-generated SOAP clinical note." },
+      { title: "Review Note — Clarinote" },
+      { name: "description", content: "Review the AI-generated SOAP note alongside the auto-filled clinic form." },
     ],
   }),
   component: NoteReview,
@@ -38,55 +40,70 @@ function NoteReview() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="max-w-3xl mx-auto px-6 py-10">
-        <header className="mb-8 pb-6 border-b border-border">
-          <h1 className="text-3xl font-bold text-navy">Generated Clinical Note</h1>
-          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
-            <span className="font-mono">SX-20260508-003</span>
-            <span>May 8, 2026</span>
-          </div>
+    <div className="min-h-screen flex w-full bg-background">
+      <AppSidebar />
+      <main className="flex-1 flex flex-col min-w-0">
+        <header className="px-6 md:px-8 py-5 border-b border-border bg-card">
+          <h1 className="text-2xl font-bold text-navy">Review & Sign</h1>
+          <p className="text-sm text-muted-foreground">PT-0423 · May 8, 2026</p>
         </header>
 
-        <div className="space-y-6">
-          {(Object.keys(sections) as (keyof typeof sections)[]).map((label) => (
-            <section key={label}>
-              <h2 className="text-lg font-semibold text-navy mb-2">{label}</h2>
-              <textarea
-                value={sections[label]}
-                onChange={(e) => setSections((s) => ({ ...s, [label]: e.target.value }))}
-                rows={4}
-                className="w-full rounded-md border border-border bg-card p-4 text-sm text-foreground leading-relaxed focus:outline-none focus:ring-2 focus:ring-navy resize-y"
-              />
-            </section>
-          ))}
+        <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 min-h-0">
+          {/* Left: SOAP note */}
+          <div className="overflow-y-auto p-6 md:p-8 border-r border-border">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-4">
+              Clinical Note
+            </h2>
+            <div className="space-y-5">
+              {(Object.keys(sections) as (keyof typeof sections)[]).map((label) => (
+                <section key={label}>
+                  <h3 className="text-base font-semibold text-navy mb-2">{label}</h3>
+                  <textarea
+                    value={sections[label]}
+                    onChange={(e) => setSections((s) => ({ ...s, [label]: e.target.value }))}
+                    rows={4}
+                    className="w-full rounded-md border border-border bg-card p-3 text-sm text-foreground leading-relaxed focus:outline-none focus:ring-2 focus:ring-navy resize-y"
+                  />
+                </section>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: Form auto-filling */}
+          <div className="overflow-y-auto p-6 md:p-8 bg-muted/30">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-4">
+              Auto-Filling Form
+            </h2>
+            <FormPreview filled />
+          </div>
         </div>
 
-        <div className="mt-10 flex flex-wrap gap-3">
-          <button
-            onClick={() => navigate({ to: "/dashboard" })}
-            className="inline-flex items-center gap-2 h-12 px-6 rounded-md bg-success text-success-foreground font-semibold hover:opacity-90 transition flex-1 min-w-40 justify-center"
-          >
-            <Check className="h-4 w-4" /> Approve Note
-          </button>
-          <button
-            onClick={onCopy}
-            className="inline-flex items-center gap-2 h-12 px-6 rounded-md bg-muted text-foreground font-medium hover:bg-muted/70 transition justify-center"
-          >
-            <Copy className="h-4 w-4" /> {copied ? "Copied!" : "Copy to Clipboard"}
-          </button>
-          <button
-            onClick={() => navigate({ to: "/dashboard" })}
-            className="inline-flex items-center gap-2 h-12 px-6 rounded-md bg-muted text-foreground font-medium hover:bg-muted/70 transition justify-center"
-          >
-            <Save className="h-4 w-4" /> Save as Draft
-          </button>
+        <div className="px-6 md:px-8 py-4 border-t border-border bg-card">
+          <div className="flex flex-wrap gap-3">
+            <button
+              onClick={() => navigate({ to: "/dashboard" })}
+              className="inline-flex items-center gap-2 h-11 px-6 rounded-md bg-success text-success-foreground font-semibold hover:opacity-90 transition"
+            >
+              <Check className="h-4 w-4" /> Approve and Submit
+            </button>
+            <button
+              onClick={onCopy}
+              className="inline-flex items-center gap-2 h-11 px-5 rounded-md bg-muted text-foreground font-medium hover:bg-muted/70 transition"
+            >
+              <Copy className="h-4 w-4" /> {copied ? "Copied!" : "Copy Note"}
+            </button>
+            <button
+              onClick={() => navigate({ to: "/dashboard" })}
+              className="inline-flex items-center gap-2 h-11 px-5 rounded-md bg-muted text-foreground font-medium hover:bg-muted/70 transition"
+            >
+              <Save className="h-4 w-4" /> Save Draft
+            </button>
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground">
+            Always review AI generated content before approving. You are responsible for accuracy of all clinical notes.
+          </p>
         </div>
-
-        <p className="mt-6 text-xs text-muted-foreground text-center">
-          Always review AI generated content before approving. You are responsible for the accuracy of all clinical notes.
-        </p>
-      </div>
+      </main>
     </div>
   );
 }
