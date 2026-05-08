@@ -110,7 +110,7 @@ function ClientPanel({ client, onClose }: { client: Client; onClose: () => void 
       >
         <div className="px-6 py-5 border-b border-border flex items-start justify-between">
           <div className="flex items-center gap-3">
-            <div className="h-12 w-12 rounded-full bg-navy text-white flex items-center justify-center font-semibold">
+            <div className="h-12 w-12 rounded-full avatar-gradient text-white flex items-center justify-center font-display font-semibold">
               {client.initials}
             </div>
             <div>
