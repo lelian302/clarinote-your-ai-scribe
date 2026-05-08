@@ -72,37 +72,32 @@
 }
 
 @keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 oklch(0.6 0.22 27 / 0.6); }
-  70% { box-shadow: 0 0 0 30px oklch(0.6 0.22 27 / 0); }
-  100% { box-shadow: 0 0 0 0 oklch(0.6 0.22 27 / 0); }
+  0% { box-shadow: 0 0 0 0 oklch(0.78 0.16 175 / 0.55); }
+  70% { box-shadow: 0 0 0 28px oklch(0.78 0.16 175 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(0.78 0.16 175 / 0); }
 }
 .animate-pulse-ring { animation: pulse-ring 1.6s infinite; }
 
 @keyframes soft-pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.55; transform: scale(1.25); }
+  50% { opacity: 0.5; transform: scale(1.5); }
 }
 .animate-soft-pulse { animation: soft-pulse 1.8s ease-in-out infinite; }
 
 .bg-grid-soft {
-  background-image:
-    radial-gradient(oklch(0.92 0.01 255) 1px, transparent 1px);
+  background-image: radial-gradient(oklch(0.92 0.01 255) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
-/* Luxury slow shifting navy gradient */
+/* Luxury slow shifting navy gradient — between #0A1628 and #112240 */
 @keyframes navy-drift {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
 }
 .bg-navy-luxe {
-  background: linear-gradient(125deg,
-    oklch(0.18 0.05 258) 0%,
-    oklch(0.13 0.05 262) 35%,
-    oklch(0.16 0.06 260) 65%,
-    oklch(0.20 0.05 258) 100%);
-  background-size: 220% 220%;
-  animation: navy-drift 18s ease-in-out infinite;
+  background: linear-gradient(125deg, #0A1628 0%, #112240 35%, #0A1628 65%, #112240 100%);
+  background-size: 240% 240%;
+  animation: navy-drift 24s ease-in-out infinite;
 }
 
 /* Frosted glass card */
