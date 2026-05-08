@@ -61,6 +61,7 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --color-navy: var(--navy);
   --color-navy-foreground: var(--navy-foreground);
+  --color-navy-2: var(--navy-2);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);
@@ -68,7 +69,10 @@
   --color-danger: var(--danger);
   --color-danger-foreground: var(--danger-foreground);
   --color-mint: var(--mint);
+  --color-mint-foreground: var(--mint-foreground);
   --color-midnight: var(--midnight);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
 }
 
 @keyframes pulse-ring {
