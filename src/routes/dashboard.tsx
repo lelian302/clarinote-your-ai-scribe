@@ -49,54 +49,57 @@ function Dashboard() {
   return (
     <div className="min-h-screen flex w-full bg-background">
       <AppSidebar />
-      <main className="flex-1 px-6 md:px-10 py-8">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+      <main className="flex-1 px-6 md:px-10 py-10">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div>
-            <h2 className="text-3xl font-bold text-navy">Good Morning, Dr. Smith</h2>
-            <p className="mt-1 text-sm text-muted-foreground">Welcome back to Physio Plus Clinic.</p>
+            <h2 className="font-display text-4xl font-bold text-navy">Good Morning, Dr. Smith</h2>
+            <p className="mt-2 text-sm text-muted-foreground">Welcome back to Physio Plus Clinic.</p>
           </div>
           <p className="text-sm text-muted-foreground">{today}</p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
           {stats.map(({ label, value, Icon, tint }) => (
-            <div key={label} className="relative rounded-xl border border-border bg-card p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
-              <div className={`absolute top-4 right-4 h-9 w-9 rounded-lg flex items-center justify-center ${tint}`}>
+            <div
+              key={label}
+              className="relative rounded-xl border border-border bg-card p-6 shadow-premium hover:shadow-premium-hover transition duration-200"
+            >
+              <div className={`absolute top-5 right-5 h-10 w-10 rounded-lg flex items-center justify-center ${tint}`}>
                 <Icon className="h-4 w-4" />
               </div>
-              <div className="text-3xl font-bold text-navy">{value}</div>
-              <div className="mt-1 text-sm text-muted-foreground">{label}</div>
+              <div className="font-display text-4xl font-bold text-navy leading-none">{value}</div>
+              <div className="mt-3 text-sm text-muted-foreground">{label}</div>
             </div>
           ))}
         </div>
 
-        <div className="flex items-center justify-between mb-3">
-          <h3 className="text-lg font-semibold text-navy">Recent Sessions</h3>
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="font-display text-2xl font-semibold text-navy">Recent Sessions</h3>
           <Link
             to="/session"
-            className="btn-shine inline-flex items-center gap-2 h-11 px-5 rounded-md bg-navy text-navy-foreground font-semibold hover:opacity-95 transition shadow-sm"
+            className="inline-flex items-center gap-2 h-11 px-6 rounded-lg bg-mint text-navy font-semibold shadow-premium hover:brightness-110 transition duration-200"
           >
             <Plus className="h-4 w-4" /> Begin New Session
           </Link>
         </div>
 
-        <div className="rounded-xl border border-border bg-card overflow-hidden">
+        <div className="rounded-xl border border-border bg-card overflow-hidden shadow-premium">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="bg-navy text-white">
                 <tr>
-                  <th className="text-left font-medium px-6 py-3">Date</th>
-                  <th className="text-left font-medium px-6 py-3">Patient Reference</th>
-                  <th className="text-left font-medium px-6 py-3">Specialty</th>
-                  <th className="text-left font-medium px-6 py-3">Note Status</th>
-                  <th className="text-left font-medium px-6 py-3">Form Status</th>
+                  <th className="text-left font-medium px-6 py-4">Date</th>
+                  <th className="text-left font-medium px-6 py-4">Patient Reference</th>
+                  <th className="text-left font-medium px-6 py-4">Specialty</th>
+                  <th className="text-left font-medium px-6 py-4">Note Status</th>
+                  <th className="text-left font-medium px-6 py-4">Form Status</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map((r, i) => (
-                  <tr key={i} className={`${i % 2 ? "bg-muted/40" : "bg-card"} hover:bg-navy/5 transition border-t border-border`}>
+                  <tr key={i} className={`${i % 2 ? "bg-background" : "bg-card"} hover:bg-mint/10 transition border-t border-border`}>
                     <td className="px-6 py-4 text-foreground">{r.date}</td>
-                    <td className="px-6 py-4 font-mono text-foreground">
+                    <td className="px-6 py-4 font-mono text-navy">
                       <Link to="/note" className="hover:underline">{r.ref}</Link>
                     </td>
                     <td className="px-6 py-4 text-foreground">{r.specialty}</td>
