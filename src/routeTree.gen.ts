@@ -18,6 +18,7 @@ import { Route as NotesRouteImport } from './routes/notes'
 import { Route as NoteRouteImport } from './routes/note'
 import { Route as FormsRouteImport } from './routes/forms'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as ClientFoldersRouteImport } from './routes/client-folders'
 import { Route as IndexRouteImport } from './routes/index'
 
 const SignaturesRoute = SignaturesRouteImport.update({
@@ -65,6 +66,11 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ClientFoldersRoute = ClientFoldersRouteImport.update({
+  id: '/client-folders',
+  path: '/client-folders',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -73,6 +79,7 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/client-folders': typeof ClientFoldersRoute
   '/dashboard': typeof DashboardRoute
   '/forms': typeof FormsRoute
   '/note': typeof NoteRoute
@@ -85,6 +92,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/client-folders': typeof ClientFoldersRoute
   '/dashboard': typeof DashboardRoute
   '/forms': typeof FormsRoute
   '/note': typeof NoteRoute
@@ -98,6 +106,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/client-folders': typeof ClientFoldersRoute
   '/dashboard': typeof DashboardRoute
   '/forms': typeof FormsRoute
   '/note': typeof NoteRoute
@@ -112,6 +121,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/client-folders'
     | '/dashboard'
     | '/forms'
     | '/note'
@@ -124,6 +134,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/client-folders'
     | '/dashboard'
     | '/forms'
     | '/note'
@@ -136,6 +147,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/client-folders'
     | '/dashboard'
     | '/forms'
     | '/note'
@@ -149,6 +161,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ClientFoldersRoute: typeof ClientFoldersRoute
   DashboardRoute: typeof DashboardRoute
   FormsRoute: typeof FormsRoute
   NoteRoute: typeof NoteRoute
@@ -225,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/client-folders': {
+      id: '/client-folders'
+      path: '/client-folders'
+      fullPath: '/client-folders'
+      preLoaderRoute: typeof ClientFoldersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -237,6 +257,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ClientFoldersRoute: ClientFoldersRoute,
   DashboardRoute: DashboardRoute,
   FormsRoute: FormsRoute,
   NoteRoute: NoteRoute,
