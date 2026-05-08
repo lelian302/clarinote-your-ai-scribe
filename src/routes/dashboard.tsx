@@ -13,10 +13,10 @@ export const Route = createFileRoute("/dashboard")({
 });
 
 const stats = [
-  { label: "Sessions Today", value: "8", Icon: Mic, tint: "text-navy bg-navy/10" },
-  { label: "Notes Generated", value: "12", Icon: FileText, tint: "text-success bg-success/10" },
-  { label: "Forms Completed", value: "9", Icon: FileSpreadsheet, tint: "text-blue-600 bg-blue-100" },
-  { label: "Hours Saved", value: "4.6", Icon: Clock, tint: "text-amber-700 bg-amber-100" },
+  { label: "Sessions Today", value: "8", Icon: Mic, tint: "text-mint bg-mint/15" },
+  { label: "Notes Generated", value: "12", Icon: FileText, tint: "text-blue-600 bg-blue-100" },
+  { label: "Forms Completed", value: "9", Icon: FileSpreadsheet, tint: "text-purple-600 bg-purple-100" },
+  { label: "Hours Saved", value: "4.6", Icon: Clock, tint: "text-amber-600 bg-amber-100" },
 ];
 
 const rows = [
@@ -31,11 +31,11 @@ const rows = [
 function Badge({ status }: { status: string }) {
   const map: Record<string, string> = {
     Completed: "bg-success/15 text-success",
-    "In Progress": "bg-amber-100 text-amber-800",
+    "In Progress": "bg-warning/20 text-amber-700",
     Pending: "bg-muted text-muted-foreground",
   };
   return (
-    <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${map[status] ?? ""}`}>
+    <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${map[status] ?? ""}`}>
       {status}
     </span>
   );
