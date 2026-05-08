@@ -21,7 +21,7 @@ export function AppSidebar() {
 
   return (
     <>
-      <aside className="hidden md:flex w-64 shrink-0 flex-col bg-navy text-white min-h-screen sticky top-0">
+      <aside className="hidden sm:flex w-56 lg:w-64 shrink-0 flex-col bg-navy text-white min-h-screen sticky top-0">
         <div className="px-6 pt-7 pb-6">
           <h1 className="font-display text-2xl font-bold tracking-tight text-white flex items-baseline">
             Clarinote
