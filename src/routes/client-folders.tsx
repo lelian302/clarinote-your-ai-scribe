@@ -47,7 +47,7 @@ function ClientFolders() {
       <AppSidebar />
       <main className="flex-1 px-6 md:px-10 py-8">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-          <h2 className="text-3xl font-bold text-navy">Client Folders</h2>
+          <h2 className="font-display text-4xl font-bold text-navy">Client Folders</h2>
           <div className="flex items-center gap-3">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -55,33 +55,33 @@ function ClientFolders() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search reference or initials"
-                className="h-11 w-64 pl-9 pr-3 rounded-md border border-border bg-card focus:outline-none focus:ring-2 focus:ring-navy text-sm"
+                className="h-11 w-64 pl-9 pr-3 rounded-lg border border-border bg-card focus:outline-none focus:ring-2 focus:ring-mint text-sm"
               />
             </div>
-            <button className="btn-shine inline-flex items-center gap-2 h-11 px-5 rounded-md bg-navy text-navy-foreground font-semibold hover:opacity-95 transition">
+            <button className="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-mint text-navy font-semibold shadow-premium hover:brightness-110 transition duration-200">
               <Plus className="h-4 w-4" /> New Client Folder
             </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {filtered.map((c) => (
             <button
               key={c.ref}
               onClick={() => setOpen(c)}
-              className="text-left bg-card border border-border rounded-xl p-5 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition"
+              className="text-left bg-card border border-border rounded-xl p-6 shadow-premium hover:shadow-premium-hover hover:-translate-y-0.5 transition duration-200"
             >
               <div className="flex items-start gap-4">
-                <div className="h-12 w-12 rounded-full bg-navy text-white flex items-center justify-center font-semibold">
+                <div className="h-14 w-14 rounded-full avatar-gradient text-white flex items-center justify-center font-display font-semibold text-lg shadow-md">
                   {c.initials}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="font-semibold text-navy">{c.ref}</div>
-                  <div className="text-xs text-muted-foreground mt-0.5">{c.sessions} sessions</div>
+                  <div className="font-display text-lg font-bold text-navy">{c.ref}</div>
+                  <div className="text-xs text-muted-foreground mt-1">{c.sessions} sessions</div>
                   <div className="text-xs text-muted-foreground">Last visit: {c.lastVisit}</div>
                 </div>
               </div>
-              <span className={`inline-flex mt-4 px-2.5 py-1 rounded-full text-xs font-medium ${specialtyTag[c.specialty]}`}>
+              <span className={`inline-flex mt-5 px-3 py-1 rounded-full text-xs font-medium ${specialtyTag[c.specialty]}`}>
                 {c.specialty}
               </span>
             </button>
@@ -110,7 +110,7 @@ function ClientPanel({ client, onClose }: { client: Client; onClose: () => void 
       >
         <div className="px-6 py-5 border-b border-border flex items-start justify-between">
           <div className="flex items-center gap-3">
-            <div className="h-12 w-12 rounded-full bg-navy text-white flex items-center justify-center font-semibold">
+            <div className="h-12 w-12 rounded-full avatar-gradient text-white flex items-center justify-center font-display font-semibold">
               {client.initials}
             </div>
             <div>

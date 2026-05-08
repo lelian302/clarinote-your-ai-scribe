@@ -41,17 +41,14 @@ function Login() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-navy-luxe px-4 py-12 relative overflow-hidden">
       <div className="w-full max-w-md animate-fade-up">
-        <div className="glass-card rounded-2xl p-10">
+        <div className="glass-card rounded-2xl p-10 border border-white/15">
           <div className="text-center">
-            <h1
-              className="text-4xl font-bold text-navy tracking-tight"
-              style={{ fontFamily: "ui-serif, Georgia, 'Times New Roman', serif" }}
-            >
+            <h1 className="font-display text-5xl font-bold text-navy tracking-tight">
               Clarinote
             </h1>
+            <div className="mx-auto mt-3 h-[2px] w-14 bg-mint rounded-full" />
           </div>
-          <div className="my-5 h-px bg-border" />
-          <p className="text-center text-xs text-muted-foreground mb-7 tracking-wide">
+          <p className="text-center text-xs text-muted-foreground mt-6 mb-7 tracking-wide">
             AI Clinical Documentation for Canadian Healthcare
           </p>
 
@@ -62,7 +59,7 @@ function Login() {
 
             <button
               type="submit"
-              className="btn-shine w-full h-12 mt-2 rounded-md bg-navy text-navy-foreground font-semibold text-base hover:opacity-95 transition"
+              className="btn-shine w-full h-12 mt-2 rounded-lg bg-mint text-navy font-semibold text-base shadow-premium hover:brightness-110 transition duration-200"
             >
               Sign In
             </button>
@@ -70,7 +67,7 @@ function Login() {
             <button
               type="button"
               onClick={usePreview}
-              className="w-full h-11 rounded-md border border-navy/30 text-navy bg-transparent font-medium text-sm hover:bg-navy/5 transition"
+              className="w-full h-11 rounded-lg border border-navy/20 text-navy bg-white font-medium text-sm hover:bg-navy/5 transition duration-200"
             >
               Preview App
             </button>
@@ -94,12 +91,10 @@ function Login() {
 function LoadingScreen() {
   return (
     <div className="fixed inset-0 z-50 bg-navy-luxe flex flex-col items-center justify-center animate-fade-out">
-      <h1
-        className="text-5xl font-bold text-white tracking-tight animate-fade-up"
-        style={{ fontFamily: "ui-serif, Georgia, 'Times New Roman', serif" }}
-      >
+      <h1 className="font-display text-6xl font-bold text-white tracking-tight animate-fade-up">
         Clarinote
       </h1>
+      <div className="mx-auto mt-3 h-[2px] w-16 bg-mint rounded-full" />
       <div className="dot-pulse mt-6">
         <span /><span /><span />
       </div>
@@ -118,7 +113,7 @@ function Field({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full h-11 px-4 rounded-md border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-navy focus:border-navy transition"
+        className="w-full h-11 px-4 rounded-lg border border-navy/20 bg-white text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-mint focus:border-mint focus:shadow-[0_0_0_4px_rgba(0,212,170,0.08)] transition"
       />
     </div>
   );
