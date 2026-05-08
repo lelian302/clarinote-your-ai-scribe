@@ -67,9 +67,10 @@ export function AppSidebar() {
       {confirm && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 animate-fade-up">
           <div className="bg-card rounded-2xl shadow-2xl border border-border w-full max-w-sm p-7 text-center">
-            <h2 className="text-2xl font-bold text-navy" style={{ fontFamily: "ui-serif, Georgia, serif" }}>
+            <h2 className="font-display text-3xl font-bold text-navy">
               Clarinote
             </h2>
+            <div className="mx-auto mt-2 h-[2px] w-10 bg-mint rounded-full" />
             <p className="mt-4 text-sm text-foreground">
               You are about to logout of Clarinote. Are you sure?
             </p>
