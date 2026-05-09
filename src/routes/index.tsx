@@ -1,5 +1,14 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
+import { setProvider } from "@/lib/provider";
+
+function deriveName(email: string): string {
+  const local = email.split("@")[0] || "";
+  if (!local) return "Dr. Smith";
+  const parts = local.split(/[._-]+/).filter(Boolean);
+  const pretty = parts.map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join(" ");
+  return pretty.toLowerCase().startsWith("dr") ? pretty : `Dr. ${pretty}`;
+}
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,6 +35,7 @@ function Login() {
 
   const submit = (e?: React.FormEvent) => {
     e?.preventDefault();
+    setProvider({ name: deriveName(email || DEMO.email), email: email || DEMO.email });
     setLoading(true);
     setTimeout(() => navigate({ to: "/dashboard" }), 1500);
   };
@@ -34,6 +44,7 @@ function Login() {
     setEmail(DEMO.email);
     setPassword(DEMO.password);
     setCode(DEMO.code);
+    setProvider({ name: "Dr. Smith", email: DEMO.email });
     setLoading(true);
     setTimeout(() => navigate({ to: "/dashboard" }), 1500);
   };
