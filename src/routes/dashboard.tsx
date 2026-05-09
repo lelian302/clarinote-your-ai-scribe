@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Plus, Mic, FileText, FileSpreadsheet, Clock } from "lucide-react";
 import { AppSidebar } from "@/components/AppSidebar";
+import { useProvider, timeBasedGreeting } from "@/lib/provider";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
@@ -42,6 +43,8 @@ function Badge({ status }: { status: string }) {
 }
 
 function Dashboard() {
+  const provider = useProvider();
+  const greeting = timeBasedGreeting();
   const today = new Date().toLocaleDateString("en-CA", {
     weekday: "long", year: "numeric", month: "long", day: "numeric",
   });
@@ -52,7 +55,7 @@ function Dashboard() {
       <main className="flex-1 px-6 md:px-10 py-10">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div>
-            <h2 className="font-display text-4xl font-bold text-navy">Good Morning, Dr. Smith</h2>
+            <h2 className="font-display text-4xl font-bold text-navy">{greeting}, {provider.name}</h2>
             <p className="mt-2 text-sm text-muted-foreground">Welcome back to Physio Plus Clinic.</p>
           </div>
           <p className="text-sm text-muted-foreground">{today}</p>
