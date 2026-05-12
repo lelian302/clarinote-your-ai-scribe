@@ -310,11 +310,15 @@ function Step2({ patientRef, sessionStart, onEnd }: { patientRef: string; sessio
         )}
       </div>
 
-      <div className="mt-8 flex justify-center">
-        <button
-          onClick={onEnd}
-          className="h-11 px-8 rounded-lg bg-muted text-foreground font-medium hover:bg-muted/70 transition border border-border"
-        >
+      <div className="mt-4 flex justify-center gap-4 text-xs text-muted-foreground">
+        <span>Recording: <span className="font-mono text-navy">{fmt(seconds)}</span></span>
+        <span>·</span>
+        <span>Total session: <span className="font-mono text-navy">{fmt(totalSec)}</span></span>
+      </div>
+
+      <div className="mt-6 flex justify-center">
+        <button onClick={onEnd}
+          className="h-11 px-8 rounded-lg bg-muted text-foreground font-medium hover:bg-muted/70 transition border border-border">
           End Session
         </button>
       </div>
@@ -335,7 +339,7 @@ type FieldConfidence = "high" | "uncertain" | "missing";
 const formFields: { label: string; value: string; confidence: FieldConfidence }[] = [
   { label: "Patient Reference", value: "PT-0423", confidence: "high" },
   { label: "Date", value: "May 8, 2026", confidence: "high" },
-  { label: "Provider Name", value: "Dr. A. Smith, PT", confidence: "high" },
+  { label: "Provider Name", value: "", confidence: "high" },
   { label: "Chief Complaint", value: "Lower back pain, 6/10", confidence: "high" },
   { label: "Treatment Notes", value: "Manual therapy lumbar spine; core stabilization education.", confidence: "high" },
   { label: "Diagnosis", value: "Mechanical lower back pain (suspected myofascial)", confidence: "uncertain" },
@@ -355,17 +359,30 @@ const formFields: { label: string; value: string; confidence: FieldConfidence }[
   { label: "Next Appointment", value: "May 12, 2026", confidence: "high" },
 ];
 
-function Step3({ formName, onFinalize }: { formName: string; onFinalize: () => void }) {
+function Step3({ formName, specialty, patientRef, onFinalize }: { formName: string; specialty: string; patientRef: string; onFinalize: (status: "Completed" | "Draft") => void }) {
+  const provider = useProvider();
+  const fields = useMemo(() => formFields.map(f =>
+    f.label === "Provider Name" ? { ...f, value: provider.name } :
+    f.label === "Patient Reference" && patientRef ? { ...f, value: patientRef } : f
+  ), [provider.name, patientRef]);
   const [sections, setSections] = useState(initialNote);
   const [editing, setEditing] = useState<keyof typeof initialNote | null>(null);
   const [showSig, setShowSig] = useState(false);
   const [signed, setSigned] = useState(false);
   const [confirmApprove, setConfirmApprove] = useState(false);
   const [justSigned, setJustSigned] = useState(false);
+  const [followUp, setFollowUp] = useState(() => {
+    const d = new Date(); d.setDate(d.getDate() + 14);
+    return d.toISOString().slice(0, 10);
+  });
+  const [billing, setBilling] = useState<string | null>(null);
+  const billingOptions = ["98941 — Spinal Manipulation", "97110 — Therapeutic Exercise", "97140 — Manual Therapy"];
 
-  const filled = formFields.filter((f) => f.confidence !== "missing").length;
-  const total = formFields.length;
+  const filled = fields.filter((f) => f.confidence !== "missing" && f.value).length;
+  const total = fields.length;
   const completion = Math.round((filled / total) * 100);
+  const missing = fields.filter(f => f.confidence === "missing");
+  const allHigh = fields.every(f => f.confidence === "high" && f.value);
 
   const downloadPdf = () => {
     const blob = new Blob(
