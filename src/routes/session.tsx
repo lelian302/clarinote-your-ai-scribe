@@ -1,8 +1,18 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
-import { Check, ChevronRight, Mic, PenLine, Eraser, Download, AlertTriangle, Pencil, FileText } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Check, ChevronRight, Mic, PenLine, Eraser, Download, AlertTriangle, Pencil, FileText, Zap, CalendarClock, Tag } from "lucide-react";
+import { toast } from "sonner";
 import { AppSidebar } from "@/components/AppSidebar";
 import { useSavedForms } from "@/lib/forms-store";
+import { useProvider } from "@/lib/provider";
+import { useSessions } from "@/lib/sessions-store";
+
+const TEMPLATES = [
+  { id: "std", name: "Standard Physiotherapy Session", spec: "Physiotherapy" },
+  { id: "init", name: "Initial Assessment", spec: "Assessment" },
+  { id: "fu", name: "Follow Up Visit", spec: "Follow-up" },
+  { id: "dis", name: "Discharge Session", spec: "Discharge" },
+];
 
 export const Route = createFileRoute("/session")({
   head: () => ({
@@ -19,17 +29,21 @@ const steps = ["Select Form", "Record Session", "Review and Sign"];
 function SessionFlow() {
   const navigate = useNavigate();
   const { forms, incrementUsed } = useSavedForms();
+  const { add: addSession } = useSessions();
   const defaultForm = forms.find((f) => f.isDefault) ?? forms[0];
 
   const [step, setStep] = useState(0);
   const [patientRef, setPatientRef] = useState("");
   const [selectedFormId, setSelectedFormId] = useState<string>(defaultForm?.id ?? "");
+  const [templateId, setTemplateId] = useState<string>("");
+  const sessionStart = useRef<number>(Date.now());
 
   useEffect(() => {
     if (!selectedFormId && defaultForm) setSelectedFormId(defaultForm.id);
   }, [defaultForm, selectedFormId]);
 
   const selectedForm = forms.find((f) => f.id === selectedFormId);
+  const template = TEMPLATES.find(t => t.id === templateId);
 
   return (
     <div className="min-h-screen flex w-full bg-background">
@@ -47,22 +61,34 @@ function SessionFlow() {
               setPatientRef={setPatientRef}
               selectedFormId={selectedFormId}
               setSelectedFormId={setSelectedFormId}
+              templateId={templateId}
+              setTemplateId={setTemplateId}
               onNext={() => {
                 if (selectedFormId) incrementUsed(selectedFormId);
+                sessionStart.current = Date.now();
                 setStep(1);
               }}
             />
           )}
           {step === 1 && (
-            <Step2
-              patientRef={patientRef}
-              onEnd={() => setStep(2)}
-            />
+            <Step2 patientRef={patientRef} sessionStart={sessionStart.current} onEnd={() => setStep(2)} />
           )}
           {step === 2 && (
             <Step3
               formName={selectedForm?.name ?? "Selected Form"}
-              onFinalize={() => navigate({ to: "/dashboard" })}
+              specialty={template?.spec ?? "Physiotherapy"}
+              patientRef={patientRef}
+              onFinalize={(status) => {
+                addSession({
+                  id: `s-${Date.now()}`,
+                  date: new Date().toISOString(),
+                  ref: patientRef || `PT-${Math.floor(Math.random() * 9000) + 1000}`,
+                  specialty: template?.spec ?? "Physiotherapy",
+                  status,
+                });
+                toast.success(status === "Completed" ? "Session approved" : "Draft saved");
+                navigate({ to: "/dashboard" });
+              }}
             />
           )}
         </div>
@@ -104,12 +130,14 @@ function Stepper({ current }: { current: number }) {
 /* ---------- STEP 1 ---------- */
 
 function Step1({
-  patientRef, setPatientRef, selectedFormId, setSelectedFormId, onNext,
+  patientRef, setPatientRef, selectedFormId, setSelectedFormId, templateId, setTemplateId, onNext,
 }: {
   patientRef: string;
   setPatientRef: (v: string) => void;
   selectedFormId: string;
   setSelectedFormId: (v: string) => void;
+  templateId: string;
+  setTemplateId: (v: string) => void;
   onNext: () => void;
 }) {
   const { forms } = useSavedForms();
@@ -118,32 +146,38 @@ function Step1({
 
   return (
     <div className="max-w-2xl mx-auto px-6 py-10">
-      <div className="mb-8">
+      <div className="mb-6">
+        <label className="block text-sm font-medium text-foreground mb-2">Quick Templates</label>
+        <div className="grid grid-cols-2 gap-2">
+          {TEMPLATES.map(t => (
+            <button key={t.id} onClick={() => { setTemplateId(t.id); toast(`${t.name} template selected`); }}
+              className={`text-left p-3 rounded-lg border text-sm transition ${templateId === t.id
+                ? "bg-mint/10 border-mint text-navy" : "bg-card border-border hover:border-mint"}`}>
+              <div className="font-semibold text-navy">{t.name}</div>
+              <div className="text-[11px] text-muted-foreground">{t.spec}</div>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="mb-6">
         <label className="block text-sm font-medium text-foreground mb-2">Patient Reference</label>
-        <input
-          value={patientRef}
-          onChange={(e) => setPatientRef(e.target.value)}
-          placeholder="Enter patient initials or reference number — no full names"
-          className="w-full h-11 px-4 rounded-lg border border-border bg-card focus:outline-none focus:ring-2 focus:ring-mint"
-        />
+        <input value={patientRef} onChange={(e) => setPatientRef(e.target.value)}
+          placeholder="Patient initials or reference — no full names"
+          className="w-full h-11 px-4 rounded-lg border border-border bg-card focus:outline-none focus:ring-2 focus:ring-mint" />
       </div>
 
       <div className="mb-6">
         <label className="block text-sm font-medium text-foreground mb-2">Select Form</label>
-        <select
-          value={selectedFormId}
-          onChange={(e) => setSelectedFormId(e.target.value)}
-          className="w-full h-11 px-3 rounded-lg border border-border bg-card focus:outline-none focus:ring-2 focus:ring-mint"
-        >
+        <select value={selectedFormId} onChange={(e) => setSelectedFormId(e.target.value)}
+          className="w-full h-11 px-3 rounded-lg border border-border bg-card focus:outline-none focus:ring-2 focus:ring-mint">
           <option value="">— Choose a saved form —</option>
           {forms.map((f) => (
-            <option key={f.id} value={f.id}>
-              {f.name}{f.isDefault ? "  (Default)" : ""}
-            </option>
+            <option key={f.id} value={f.id}>{f.name}{f.isDefault ? "  (Default)" : ""}</option>
           ))}
         </select>
         {forms.length === 0 && (
-          <p className="mt-2 text-xs text-muted-foreground">No saved forms yet. Upload one in the Forms page first.</p>
+          <p className="mt-2 text-xs text-muted-foreground">No saved forms yet. Upload one in Forms first.</p>
         )}
       </div>
 
@@ -163,11 +197,8 @@ function Step1({
       )}
 
       <div className="flex justify-end">
-        <button
-          onClick={onNext}
-          disabled={!canContinue}
-          className="inline-flex items-center gap-2 h-12 px-8 rounded-lg bg-navy text-white font-semibold hover:brightness-110 transition disabled:opacity-40 disabled:cursor-not-allowed"
-        >
+        <button onClick={onNext} disabled={!canContinue}
+          className="inline-flex items-center gap-2 h-12 px-8 rounded-lg bg-navy text-white font-semibold hover:brightness-110 transition disabled:opacity-40 disabled:cursor-not-allowed">
           Next <ChevronRight className="h-4 w-4" />
         </button>
       </div>
@@ -177,10 +208,11 @@ function Step1({
 
 /* ---------- STEP 2 ---------- */
 
-function Step2({ patientRef, onEnd }: { patientRef: string; onEnd: () => void }) {
+function Step2({ patientRef, sessionStart, onEnd }: { patientRef: string; sessionStart: number; onEnd: () => void }) {
   const [consent, setConsent] = useState<"none" | "granted" | "declined">("none");
   const [recording, setRecording] = useState(false);
   const [seconds, setSeconds] = useState(0);
+  const [totalSec, setTotalSec] = useState(0);
   const [warn, setWarn] = useState(false);
 
   useEffect(() => {
@@ -189,11 +221,13 @@ function Step2({ patientRef, onEnd }: { patientRef: string; onEnd: () => void })
     return () => clearInterval(t);
   }, [recording]);
 
+  useEffect(() => {
+    const t = setInterval(() => setTotalSec(Math.floor((Date.now() - sessionStart) / 1000)), 1000);
+    return () => clearInterval(t);
+  }, [sessionStart]);
+
   const toggleRecording = () => {
-    if (consent === "none") {
-      setWarn(true);
-      return;
-    }
+    if (consent === "none") { setWarn(true); return; }
     setWarn(false);
     setRecording((r) => !r);
   };
@@ -276,11 +310,15 @@ function Step2({ patientRef, onEnd }: { patientRef: string; onEnd: () => void })
         )}
       </div>
 
-      <div className="mt-8 flex justify-center">
-        <button
-          onClick={onEnd}
-          className="h-11 px-8 rounded-lg bg-muted text-foreground font-medium hover:bg-muted/70 transition border border-border"
-        >
+      <div className="mt-4 flex justify-center gap-4 text-xs text-muted-foreground">
+        <span>Recording: <span className="font-mono text-navy">{fmt(seconds)}</span></span>
+        <span>·</span>
+        <span>Total session: <span className="font-mono text-navy">{fmt(totalSec)}</span></span>
+      </div>
+
+      <div className="mt-6 flex justify-center">
+        <button onClick={onEnd}
+          className="h-11 px-8 rounded-lg bg-muted text-foreground font-medium hover:bg-muted/70 transition border border-border">
           End Session
         </button>
       </div>
@@ -301,7 +339,7 @@ type FieldConfidence = "high" | "uncertain" | "missing";
 const formFields: { label: string; value: string; confidence: FieldConfidence }[] = [
   { label: "Patient Reference", value: "PT-0423", confidence: "high" },
   { label: "Date", value: "May 8, 2026", confidence: "high" },
-  { label: "Provider Name", value: "Dr. A. Smith, PT", confidence: "high" },
+  { label: "Provider Name", value: "", confidence: "high" },
   { label: "Chief Complaint", value: "Lower back pain, 6/10", confidence: "high" },
   { label: "Treatment Notes", value: "Manual therapy lumbar spine; core stabilization education.", confidence: "high" },
   { label: "Diagnosis", value: "Mechanical lower back pain (suspected myofascial)", confidence: "uncertain" },
@@ -321,17 +359,30 @@ const formFields: { label: string; value: string; confidence: FieldConfidence }[
   { label: "Next Appointment", value: "May 12, 2026", confidence: "high" },
 ];
 
-function Step3({ formName, onFinalize }: { formName: string; onFinalize: () => void }) {
+function Step3({ formName, specialty, patientRef, onFinalize }: { formName: string; specialty: string; patientRef: string; onFinalize: (status: "Completed" | "Draft") => void }) {
+  const provider = useProvider();
+  const fields = useMemo(() => formFields.map(f =>
+    f.label === "Provider Name" ? { ...f, value: provider.name } :
+    f.label === "Patient Reference" && patientRef ? { ...f, value: patientRef } : f
+  ), [provider.name, patientRef]);
   const [sections, setSections] = useState(initialNote);
   const [editing, setEditing] = useState<keyof typeof initialNote | null>(null);
   const [showSig, setShowSig] = useState(false);
   const [signed, setSigned] = useState(false);
   const [confirmApprove, setConfirmApprove] = useState(false);
   const [justSigned, setJustSigned] = useState(false);
+  const [followUp, setFollowUp] = useState(() => {
+    const d = new Date(); d.setDate(d.getDate() + 14);
+    return d.toISOString().slice(0, 10);
+  });
+  const [billing, setBilling] = useState<string | null>(null);
+  const billingOptions = ["98941 — Spinal Manipulation", "97110 — Therapeutic Exercise", "97140 — Manual Therapy"];
 
-  const filled = formFields.filter((f) => f.confidence !== "missing").length;
-  const total = formFields.length;
+  const filled = fields.filter((f) => f.confidence !== "missing" && f.value).length;
+  const total = fields.length;
   const completion = Math.round((filled / total) * 100);
+  const missing = fields.filter(f => f.confidence === "missing");
+  const allHigh = fields.every(f => f.confidence === "high" && f.value);
 
   const downloadPdf = () => {
     const blob = new Blob(

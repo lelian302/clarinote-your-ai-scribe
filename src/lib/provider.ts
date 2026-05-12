@@ -2,9 +2,19 @@ import { useEffect, useState } from "react";
 
 const KEY = "clarinote.provider.v1";
 
-export type Provider = { name: string; email: string };
+export type Provider = {
+  name: string;
+  email: string;
+  clinicName: string;
+  specialty: string;
+};
 
-const DEFAULT: Provider = { name: "Dr. Smith", email: "demo@clarinote.ca" };
+const DEFAULT: Provider = {
+  name: "Provider",
+  email: "",
+  clinicName: "Your Clinic",
+  specialty: "Healthcare",
+};
 
 export function getProvider(): Provider {
   if (typeof window === "undefined") return DEFAULT;
@@ -24,10 +34,16 @@ export function setProvider(p: Partial<Provider>) {
   window.dispatchEvent(new Event("clarinote-provider-updated"));
 }
 
+export function clearProvider() {
+  if (typeof window === "undefined") return;
+  localStorage.removeItem(KEY);
+  window.dispatchEvent(new Event("clarinote-provider-updated"));
+}
+
 export function useProvider() {
-  const [provider, setProviderState] = useState<Provider>(() => getProvider());
+  const [provider, setState] = useState<Provider>(() => getProvider());
   useEffect(() => {
-    const sync = () => setProviderState(getProvider());
+    const sync = () => setState(getProvider());
     window.addEventListener("clarinote-provider-updated", sync);
     window.addEventListener("storage", sync);
     return () => {
