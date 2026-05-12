@@ -9,18 +9,26 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SignaturesRouteImport } from './routes/signatures'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SessionsRouteImport } from './routes/sessions'
 import { Route as SessionRouteImport } from './routes/session'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RecordRouteImport } from './routes/record'
 import { Route as NotesRouteImport } from './routes/notes'
 import { Route as NoteRouteImport } from './routes/note'
 import { Route as FormsRouteImport } from './routes/forms'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ClientFoldersRouteImport } from './routes/client-folders'
 import { Route as IndexRouteImport } from './routes/index'
 
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignaturesRoute = SignaturesRouteImport.update({
   id: '/signatures',
   path: '/signatures',
@@ -39,6 +47,11 @@ const SessionsRoute = SessionsRouteImport.update({
 const SessionRoute = SessionRouteImport.update({
   id: '/session',
   path: '/session',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RecordRoute = RecordRouteImport.update({
@@ -61,6 +74,11 @@ const FormsRoute = FormsRouteImport.update({
   path: '/forms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -81,41 +99,50 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/client-folders': typeof ClientFoldersRoute
   '/dashboard': typeof DashboardRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/forms': typeof FormsRoute
   '/note': typeof NoteRoute
   '/notes': typeof NotesRoute
   '/record': typeof RecordRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/session': typeof SessionRoute
   '/sessions': typeof SessionsRoute
   '/settings': typeof SettingsRoute
   '/signatures': typeof SignaturesRoute
+  '/signup': typeof SignupRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/client-folders': typeof ClientFoldersRoute
   '/dashboard': typeof DashboardRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/forms': typeof FormsRoute
   '/note': typeof NoteRoute
   '/notes': typeof NotesRoute
   '/record': typeof RecordRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/session': typeof SessionRoute
   '/sessions': typeof SessionsRoute
   '/settings': typeof SettingsRoute
   '/signatures': typeof SignaturesRoute
+  '/signup': typeof SignupRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/client-folders': typeof ClientFoldersRoute
   '/dashboard': typeof DashboardRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/forms': typeof FormsRoute
   '/note': typeof NoteRoute
   '/notes': typeof NotesRoute
   '/record': typeof RecordRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/session': typeof SessionRoute
   '/sessions': typeof SessionsRoute
   '/settings': typeof SettingsRoute
   '/signatures': typeof SignaturesRoute
+  '/signup': typeof SignupRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -123,58 +150,77 @@ export interface FileRouteTypes {
     | '/'
     | '/client-folders'
     | '/dashboard'
+    | '/forgot-password'
     | '/forms'
     | '/note'
     | '/notes'
     | '/record'
+    | '/reset-password'
     | '/session'
     | '/sessions'
     | '/settings'
     | '/signatures'
+    | '/signup'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/client-folders'
     | '/dashboard'
+    | '/forgot-password'
     | '/forms'
     | '/note'
     | '/notes'
     | '/record'
+    | '/reset-password'
     | '/session'
     | '/sessions'
     | '/settings'
     | '/signatures'
+    | '/signup'
   id:
     | '__root__'
     | '/'
     | '/client-folders'
     | '/dashboard'
+    | '/forgot-password'
     | '/forms'
     | '/note'
     | '/notes'
     | '/record'
+    | '/reset-password'
     | '/session'
     | '/sessions'
     | '/settings'
     | '/signatures'
+    | '/signup'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ClientFoldersRoute: typeof ClientFoldersRoute
   DashboardRoute: typeof DashboardRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   FormsRoute: typeof FormsRoute
   NoteRoute: typeof NoteRoute
   NotesRoute: typeof NotesRoute
   RecordRoute: typeof RecordRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SessionRoute: typeof SessionRoute
   SessionsRoute: typeof SessionsRoute
   SettingsRoute: typeof SettingsRoute
   SignaturesRoute: typeof SignaturesRoute
+  SignupRoute: typeof SignupRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signatures': {
       id: '/signatures'
       path: '/signatures'
@@ -201,6 +247,13 @@ declare module '@tanstack/react-router' {
       path: '/session'
       fullPath: '/session'
       preLoaderRoute: typeof SessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/record': {
@@ -231,6 +284,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FormsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
@@ -259,14 +319,17 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ClientFoldersRoute: ClientFoldersRoute,
   DashboardRoute: DashboardRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   FormsRoute: FormsRoute,
   NoteRoute: NoteRoute,
   NotesRoute: NotesRoute,
   RecordRoute: RecordRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SessionRoute: SessionRoute,
   SessionsRoute: SessionsRoute,
   SettingsRoute: SettingsRoute,
   SignaturesRoute: SignaturesRoute,
+  SignupRoute: SignupRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
