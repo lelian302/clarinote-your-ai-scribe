@@ -492,7 +492,7 @@ function Step3({ formName, specialty, patientRef, onFinalize }: { formName: stri
           <Check className="h-4 w-4" /> Approve and Finalize
         </button>
         <button
-          onClick={onFinalize}
+          onClick={() => onFinalize("Draft")}
           className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-muted text-foreground font-medium hover:bg-muted/70 transition"
         >
           Save Draft
@@ -534,7 +534,7 @@ function Step3({ formName, specialty, patientRef, onFinalize }: { formName: stri
               <button onClick={() => setConfirmApprove(false)} className="h-10 px-5 rounded-md text-sm text-muted-foreground hover:bg-muted">
                 Cancel
               </button>
-              <button onClick={onFinalize} className="h-10 px-5 rounded-md bg-mint text-white text-sm font-semibold hover:brightness-110 inline-flex items-center gap-2">
+              <button onClick={() => onFinalize("Completed")} className="h-10 px-5 rounded-md bg-mint text-white text-sm font-semibold hover:brightness-110 inline-flex items-center gap-2">
                 <Check className="h-4 w-4" /> Approve
               </button>
             </div>
